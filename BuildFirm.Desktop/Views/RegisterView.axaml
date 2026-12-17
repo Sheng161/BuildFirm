@@ -1,0 +1,68 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BuildFirm.Desktop.Views.RegisterView">
+  <Grid RowDefinitions="Auto,*" Margin="24,16,24,20">
+    <Grid ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,14" ColumnSpacing="8">
+      <TextBlock Text="{Binding Title}" Classes="heading" />
+      <ItemsControl Grid.Column="1" ItemsSource="{Binding TopActions}">
+        <ItemsControl.ItemTemplate><DataTemplate><Button Content="{Binding Label}" Classes="primary" Command="{Binding Command}" /></DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+      <Button Grid.Column="2" Content="Обновить" Command="{Binding RefreshCommand}" />
+    </Grid>
+    <Grid Grid.Row="1" ColumnDefinitions="1*,2*" ColumnSpacing="14">
+      <Border Classes="card" Padding="12">
+        <Grid RowDefinitions="Auto,*" RowSpacing="10">
+          <TextBlock Text="{Binding RegistryLabel}" Classes="section" Margin="5,0" />
+          <ListBox Grid.Row="1" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}">
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <StackPanel Spacing="3" Margin="0,3" HorizontalAlignment="Stretch">
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                  <TextBlock Text="{Binding Subtitle}" Classes="muted" FontSize="13" TextWrapping="Wrap" />
+                </StackPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" Classes="card">
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="12">
+            <TextBlock Text="{Binding DocumentLabel}" Classes="section" />
+            <TextBlock Text="{Binding Document}" TextWrapping="Wrap" LineHeight="22" IsVisible="{Binding !HasForm}" />
+            <ItemsControl ItemsSource="{Binding RowActions}" IsVisible="{Binding !HasForm}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate><Button Content="{Binding Label}" Command="{Binding Command}" Margin="0,0,8,6" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <ContentControl Content="{Binding Form}">
+              <ContentControl.ContentTemplate>
+                <DataTemplate>
+                  <StackPanel Spacing="12">
+                    <TextBlock Text="{Binding Title}" Classes="section" />
+                    <ItemsControl ItemsSource="{Binding Fields}">
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                          <StackPanel Margin="0,0,0,9">
+                            <TextBlock Text="{Binding Label}" Classes="label" />
+                            <TextBox Text="{Binding Text}" IsVisible="{Binding IsText}" />
+                            <TextBox Text="{Binding Text}" PasswordChar="●" IsVisible="{Binding IsSecret}" />
+                            <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" IsVisible="{Binding IsChoice}" PlaceholderText="Выберите значение" />
+                          </StackPanel>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <Button Content="Сохранить" Classes="primary" Command="{Binding Submit}" />
+                      <Button Content="Отмена" Command="{Binding $parent[UserControl].DataContext.CancelFormCommand}" />
+                    </StackPanel>
+                  </StackPanel>
+                </DataTemplate>
+              </ContentControl.ContentTemplate>
+            </ContentControl>
+            <TextBlock Text="{Binding Error}" Classes="error" />
+            <TextBlock Text="{Binding Notice}" Classes="muted" TextWrapping="Wrap" />
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

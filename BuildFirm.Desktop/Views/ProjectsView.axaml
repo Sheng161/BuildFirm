@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BuildFirm.Desktop.Views.ProjectsView">
+  <Grid RowDefinitions="Auto,Auto,*" Margin="24,16,24,20">
+    <TextBlock Text="Объекты" Classes="heading" />
+    <Grid Grid.Row="1" ColumnDefinitions="*,160,Auto" Margin="0,14,0,14" ColumnSpacing="10">
+      <TextBox Text="{Binding Search}" Watermark="Код, название или заказчик" />
+      <ComboBox Grid.Column="1" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" />
+      <Button Grid.Column="2" Content="Найти" Command="{Binding FindCommand}" />
+    </Grid>
+    <Grid Grid.Row="2" ColumnDefinitions="1*,2*" ColumnSpacing="14">
+      <Border Classes="card" Padding="10">
+        <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}">
+          <ListBox.ItemTemplate>
+            <DataTemplate><TextBlock Text="{Binding Label}" TextWrapping="Wrap" /></DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+      <Border Grid.Column="1" Classes="card">
+        <Grid>
+          <TextBlock Text="Выберите объект в реестре" Classes="muted" IsVisible="{Binding !HasProject}" />
+          <ScrollViewer IsVisible="{Binding HasProject}" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="11">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="Карточка объекта" Classes="section" VerticalAlignment="Center" />
+                <Button Grid.Column="1" IsVisible="{Binding CanEdit}" IsEnabled="{Binding !Editing}" Content="Редактировать" Command="{Binding EditCommand}" />
+              </Grid>
+              <Grid ColumnDefinitions="125,*" ColumnSpacing="12">
+                <StackPanel><TextBlock Text="Код *" Classes="label" /><TextBox Text="{Binding Code}" IsReadOnly="{Binding !Editing}" /></StackPanel>
+                <StackPanel Grid.Column="1"><TextBlock Text="Название *" Classes="label" /><TextBox Text="{Binding Name}" IsReadOnly="{Binding !Editing}" /></StackPanel>
+              </Grid>
+              <StackPanel>
+                <TextBlock Text="Заказчик *" Classes="label" />
+                <TextBox Text="{Binding Customer.Label, Mode=OneWay}" IsReadOnly="True" IsVisible="{Binding !Editing}" />
+                <ComboBox ItemsSource="{Binding Customers}" SelectedItem="{Binding Customer}" IsVisible="{Binding Editing}" />
+              </StackPanel>
+              <StackPanel><TextBlock Text="Адрес *" Classes="label" /><TextBox Text="{Binding Address}" IsReadOnly="{Binding !Editing}" /></StackPanel>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                <StackPanel><TextBlock Text="Начало *" Classes="label" /><TextBox Text="{Binding Starts}" IsReadOnly="{Binding !Editing}" /></StackPanel>
+                <StackPanel Grid.Column="1"><TextBlock Text="Окончание *" Classes="label" /><TextBox Text="{Binding Ends}" IsReadOnly="{Binding !Editing}" /></StackPanel>
+              </Grid>
+              <StackPanel>
+                <TextBlock Text="Статус *" Classes="label" />
+                <TextBox Text="{Binding Status.Label, Mode=OneWay}" IsReadOnly="True" IsVisible="{Binding !Editing}" />
+                <ComboBox ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding Status}" IsVisible="{Binding Editing}" />
+              </StackPanel>
+              <TextBlock Text="{Binding Error}" Classes="error" />
+              <TextBlock Text="{Binding Notice}" Classes="muted" />
+              <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding Editing}">
+                <Button Content="Сохранить" Classes="primary" Command="{Binding SaveCommand}" />
+                <Button Content="Отмена" Command="{Binding CancelCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

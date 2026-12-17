@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="BuildFirm.Desktop.Views.ContractsView">
+  <Grid Margin="24,16,24,20">
+    <Grid RowDefinitions="Auto,Auto,*" IsVisible="{Binding !Creating}">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="Договоры" Classes="heading" />
+        <Button Grid.Column="1" Content="Новый договор" IsVisible="{Binding CanCreate}" Classes="primary" Command="{Binding NewCommand}" />
+      </Grid>
+      <Grid Grid.Row="1" ColumnDefinitions="*,165,Auto" Margin="0,14,0,14" ColumnSpacing="10">
+        <TextBox Text="{Binding Search}" Watermark="Номер, объект или заказчик" />
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" />
+        <Button Grid.Column="2" Content="Найти" Command="{Binding FindCommand}" />
+      </Grid>
+      <Grid Grid.Row="2" ColumnDefinitions="1*,2*" ColumnSpacing="14">
+        <Border Classes="card" Padding="10"><ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" /></Border>
+        <Border Grid.Column="1" Classes="card">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Выберите договор в реестре" Classes="muted" IsVisible="{Binding !HasContract}" />
+              <TextBlock Text="{Binding Document}" TextWrapping="Wrap" LineHeight="24" IsVisible="{Binding HasContract}" />
+              <Button Content="Согласовать договор" IsVisible="{Binding CanApprove}" Command="{Binding ApproveCommand}" Classes="primary" />
+              <TextBlock Text="{Binding Error}" Classes="error" />
+              <TextBlock Text="{Binding Notice}" Classes="muted" />
+            </StackPanel>
+          </ScrollViewer>
+        </Border>
+      </Grid>
+    </Grid>
+    <Grid RowDefinitions="Auto,*" IsVisible="{Binding Creating}">
+      <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,13">
+        <TextBlock Text="Новый договор" Classes="heading" />
+        <Button Grid.Column="1" Content="К реестру" Command="{Binding CancelCommand}" />
+      </Grid>
+      <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled">
+        <Grid ColumnDefinitions="1.45*,1*" ColumnSpacing="14">
+          <Border Classes="card" VerticalAlignment="Top">
+            <StackPanel Spacing="12">
+              <TextBlock Text="Реквизиты договора" Classes="section" />
+              <StackPanel><TextBlock Text="Объект *" Classes="label" />
+                <ComboBox ItemsSource="{Binding ActiveProjects}" SelectedItem="{Binding Project}" PlaceholderText="Выберите объект" />
+              </StackPanel>
+              <StackPanel><TextBlock Text="Заказчик" Classes="label" /><TextBox Text="{Binding Customer, Mode=OneWay}" IsReadOnly="True" /></StackPanel>
+              <StackPanel><TextBlock Text="Номер договора *" Classes="label" /><TextBox Text="{Binding Number}" Watermark="Например, Д-024-01" /></StackPanel>
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <StackPanel><TextBlock Text="Начало *" Classes="label" /><TextBox Text="{Binding Starts}" Watermark="ДД.ММ.ГГГГ" /></StackPanel>
+                <StackPanel Grid.Column="1"><TextBlock Text="Окончание *" Classes="label" /><TextBox Text="{Binding Ends}" Watermark="ДД.ММ.ГГГГ" /></StackPanel>
+              </Grid>
+              <StackPanel><TextBlock Text="Аванс, % *" Classes="label" /><TextBox Text="{Binding Advance}" /></StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Classes="card" VerticalAlignment="Top">
+            <StackPanel Spacing="10">
+              <TextBlock Text="Расчёт стоимости" Classes="section" />
+              <StackPanel><TextBlock Text="Базовая утверждённая смета" Classes="label" /><TextBlock Text="{Binding Estimate}" FontSize="18" /></StackPanel>
+              <StackPanel><TextBlock Text="Согласованные допработы" Classes="label" /><TextBlock Text="{Binding Extras}" FontSize="18" /></StackPanel>
+              <StackPanel><TextBlock Text="Скидка, ₽ *" Classes="label" /><TextBox Text="{Binding Discount, UpdateSourceTrigger=PropertyChanged}" /></StackPanel>
+              <Border Background="#E8F1FC" CornerRadius="8" Padding="12,9">
+                <StackPanel>
+                  <TextBlock Text="Итог по договору" Classes="label" />
+                  <TextBlock Text="{Binding Total}" FontSize="25" Foreground="#124989" FontWeight="SemiBold" />
+                </StackPanel>
+              </Border>
+              <TextBlock Text="{Binding PreviewError}" Classes="error" />
+              <Button Content="Сохранить черновик" Command="{Binding SaveCommand}" Classes="primary" />
+              <TextBlock Text="{Binding Error}" Classes="error" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

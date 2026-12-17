@@ -1,0 +1,13 @@
+**/bin/
+**/obj/
+**/TestResults/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.log
+.env
+.env.*
+secrets.json
+.DS_Store
+.vs/

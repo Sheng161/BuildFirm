@@ -1,0 +1,53 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="BuildFirm.Desktop.Views.MainWindow" Title="BuildFirm — Строительная фирма"
+        Width="1120" Height="706" MinWidth="830" MinHeight="590" WindowStartupLocation="CenterScreen">
+  <Grid>
+    <Grid IsVisible="{Binding !SignedIn}" ColumnDefinitions="*,*" Background="#F3F6FA">
+      <Border Background="#152C46" Padding="38">
+        <StackPanel Spacing="12" VerticalAlignment="Center" MaxWidth="340">
+          <TextBlock Text="BuildFirm" Foreground="White" FontWeight="SemiBold" FontSize="43" />
+          <TextBlock Text="Строительная фирма" Foreground="#C3D7EF" FontSize="21" />
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Classes="card" Width="340" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="26">
+        <StackPanel Spacing="15">
+          <TextBlock Text="Вход в систему" Classes="heading" />
+          <StackPanel><TextBlock Text="Логин" Classes="label" /><TextBox Text="{Binding Login}" /></StackPanel>
+          <StackPanel><TextBlock Text="Пароль" Classes="label" /><TextBox PasswordChar="●" Text="{Binding Password}" /></StackPanel>
+          <TextBlock Text="{Binding Error}" Classes="error" />
+          <Button Content="Войти" Classes="primary" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                  Command="{Binding SignInCommand}" IsDefault="True" />
+        </StackPanel>
+      </Border>
+    </Grid>
+    <Grid IsVisible="{Binding SignedIn}" ColumnDefinitions="190,*">
+      <Border Background="#152C46" Padding="16">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Margin="10,9,0,24">
+            <TextBlock Text="BuildFirm" Foreground="White" FontWeight="SemiBold" FontSize="25" />
+            <TextBlock Text="Строительная фирма" Foreground="#B7CAE0" FontSize="12" />
+          </StackPanel>
+          <Button DockPanel.Dock="Bottom" Classes="nav" Content="Выйти" Command="{Binding SignOutCommand}" IsEnabled="{Binding !Busy}" />
+          <ItemsControl ItemsSource="{Binding Navigation}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Button Classes="nav" Classes.active="{Binding Active}" Content="{Binding Title}"
+                        Command="{Binding $parent[Window].DataContext.NavigateCommand}" CommandParameter="{Binding}" />
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </DockPanel>
+      </Border>
+      <Grid Grid.Column="1" RowDefinitions="49,Auto,*">
+        <Border Background="White" BorderBrush="#DBE3ED" BorderThickness="0,0,0,1" Padding="24,0">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Text="Рабочее пространство" Classes="muted" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1" Text="{Binding Identity}" VerticalAlignment="Center" />
+          </Grid>
+        </Border>
+        <TextBlock Grid.Row="1" Classes="error" Text="{Binding Error}" Margin="24,0" />
+        <ContentControl Grid.Row="2" Content="{Binding Workspace}" />
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
